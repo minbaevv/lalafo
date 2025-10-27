@@ -1,0 +1,20 @@
+<h1>Продукты</h1>
+
+<p>Название: {{product_detail.product_name}}</p>
+<p>Цена: {{product_detail.price}}</p>
+<p>Номер: {{product_detail.phone}}</p>
+<p>Описание: {{product_detail.description}}</p>
+<p>Б/У: {{product_detail.product_type}}</p>
+<p>Категория: {{product_detail.category}}</p>
+
+
+{%if product_detail.product_image%}
+   <p><img src="{{product_detail.product_image.url}}"></p>
+{%else%}
+   <p>NO IMAGE</p>
+{%endif%}
+
+<button><a href="{% url 'product_update' product_detail.pk %}">Update</a></button>
+<button><a href="{% url 'product_delete' product_detail.pk %}">Delete</a></button>
+
+
